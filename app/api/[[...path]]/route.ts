@@ -67,7 +67,7 @@ export async function GET(request: NextRequest) {
       const prescription = searchParams.get('prescription');
 
       let queryText = `
-        SELECT DISTINCT m.*, 
+        SELECT m.*, 
           json_agg(jsonb_build_object(
             'id', mv.id,
             'variant_name', mv.variant_name,
