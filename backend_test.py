@@ -304,7 +304,7 @@ class OneMediAPITester:
         """Test cart item deletion (run after order tests)"""
         print("🔍 Testing Cart Item Deletion...")
         
-        test_user_id = "guest-user-123"
+        test_user_id = "550e8400-e29b-41d4-a716-446655440000"  # Valid UUID format
         
         # Add an item to cart first
         if self.variant_ids:
