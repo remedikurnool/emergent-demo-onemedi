@@ -340,9 +340,7 @@ export default function OneMediApp() {
                 key={idx}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                className={`flex flex-col items-center gap-1 cursor-pointer min-w-fit ${
-                  service.active ? 'opacity-100' : 'opacity-70'
-                }`}
+                className={`flex flex-col items-center gap-1 cursor-pointer min-w-fit ${service.active ? 'opacity-100' : 'opacity-70'}`}
               >
                 <div className={`p-3 rounded-xl ${
                   service.active ? 'bg-white' : 'bg-white/20'
