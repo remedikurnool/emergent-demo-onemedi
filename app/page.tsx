@@ -342,9 +342,7 @@ export default function OneMediApp() {
                 whileTap={{ scale: 0.9 }}
                 className={`flex flex-col items-center gap-1 cursor-pointer min-w-fit ${service.active ? 'opacity-100' : 'opacity-70'}`}
               >
-                <div className={`p-3 rounded-xl ${
-                  service.active ? 'bg-white' : 'bg-white/20'
-                }`}>
+                <div className={`p-3 rounded-xl ${service.active ? 'bg-white' : 'bg-white/20'}`}>
                   <service.icon 
                     size={24} 
                     className={service.active ? 'text-teal-600' : 'text-white'} 
