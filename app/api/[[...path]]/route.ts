@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
 
       let queryText = `
         SELECT DISTINCT m.*, 
-          json_agg(DISTINCT jsonb_build_object(
+          json_agg(jsonb_build_object(
             'id', mv.id,
             'variant_name', mv.variant_name,
             'pack_size', mv.pack_size,
