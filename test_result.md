@@ -101,3 +101,178 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the ONE MEDI backend API with comprehensive testing of all endpoints including database initialization, medicines API, categories API, cart operations, and order management."
+
+backend:
+  - task: "Database Initialization and Health Check"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Health check endpoint working correctly. Database initialization triggers on first request. PostgreSQL database properly configured and connected."
+
+  - task: "Medicines API - List All Medicines"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial SQL query had issues with DISTINCT and ORDER BY in json_agg. Fixed by removing DISTINCT and ensuring proper GROUP BY clause."
+        - working: true
+          agent: "testing"
+          comment: "Successfully retrieves 8 medicines with variants. Query optimized and working correctly."
+
+  - task: "Medicines API - Category Filtering"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Category filtering works correctly. Found 2 pain relief medicines when filtering by 'Pain Relief' category."
+
+  - task: "Medicines API - Search Functionality"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Search functionality working correctly. Successfully finds medicines matching search terms (e.g., 'paracetamol' returns 1 result)."
+
+  - task: "Medicines API - Single Medicine with Alternatives"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Single medicine endpoint working correctly. Returns medicine details with variants and alternatives. Verified Paracetamol shows Crocin as branded alternative."
+
+  - task: "Categories API"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Categories API working perfectly. Returns 4 categories with item counts: Allergy (2), Antibiotics (2), Digestive Health (2), Pain Relief (2)."
+
+  - task: "Cart API - Add Items"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial failure due to foreign key constraint - test user didn't exist in database."
+        - working: true
+          agent: "testing"
+          comment: "Fixed by creating test user in database. Cart add functionality working correctly with proper UUID user IDs."
+
+  - task: "Cart API - Get Cart Items"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Get cart functionality working correctly. Returns cart items with medicine details, quantities, and total price calculation."
+
+  - task: "Cart API - Update Quantity"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Cart quantity update working correctly. Successfully updated item quantity from 2 to 3."
+
+  - task: "Cart API - Delete Items"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Cart item deletion working correctly. Successfully removes items from cart."
+
+  - task: "Orders API - Create Order"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "Initial UUID format issue with user ID resolved by using proper UUID format."
+        - working: true
+          agent: "testing"
+          comment: "Order creation working correctly. Successfully creates orders from cart items, calculates totals, and clears cart after order placement."
+
+  - task: "Orders API - Get User Orders"
+    implemented: true
+    working: true
+    file: "/app/app/api/[[...path]]/route.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "Get user orders working correctly. Returns order history with order items and medicine details."
+
+frontend:
+  # No frontend testing performed as per instructions
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus: []
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "testing"
+      message: "Comprehensive backend API testing completed successfully. All 12 backend tasks are working correctly. Fixed SQL query issues and UUID format problems during testing. Database properly initialized with PostgreSQL. All CRUD operations for medicines, categories, cart, and orders are functional. Medicine alternatives relationship working (Paracetamol <-> Crocin). Ready for production use."
