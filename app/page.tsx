@@ -335,22 +335,28 @@ export default function OneMediApp() {
               { icon: Stethoscope, label: 'Doctors' },
               { icon: HomeIcon, label: 'Home Care' },
               { icon: Heart, label: 'Health Plans' },
-            ].map((service, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className={`flex flex-col items-center gap-1 cursor-pointer min-w-fit ${service.active ? 'opacity-100' : 'opacity-70'}`}
-              >
-                <div className={`p-3 rounded-xl ${service.active ? 'bg-white' : 'bg-white/20'}`}>
-                  <service.icon 
-                    size={24} 
-                    className={service.active ? 'text-teal-600' : 'text-white'} 
-                  />
-                </div>
-                <span className="text-xs text-white font-medium">{service.label}</span>
-              </motion.div>
-            ))}
+            ].map((service, idx) => {
+              const containerClasses = `flex flex-col items-center gap-1 cursor-pointer min-w-fit ${service.active ? 'opacity-100' : 'opacity-70'}`;
+              const iconBgClasses = `p-3 rounded-xl ${service.active ? 'bg-white' : 'bg-white/20'}`;
+              const iconClasses = service.active ? 'text-teal-600' : 'text-white';
+              
+              return (
+                <motion.div
+                  key={idx}
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  className={containerClasses}
+                >
+                  <div className={iconBgClasses}>
+                    <service.icon 
+                      size={24} 
+                      className={iconClasses} 
+                    />
+                  </div>
+                  <span className="text-xs text-white font-medium">{service.label}</span>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
