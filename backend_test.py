@@ -249,7 +249,7 @@ class OneMediAPITester:
         """Test orders API endpoints"""
         print("🔍 Testing Orders API...")
         
-        test_user_id = "guest-user-123"
+        test_user_id = "550e8400-e29b-41d4-a716-446655440000"  # Valid UUID format
         
         # Test 1: Create order from cart
         order_data = {
